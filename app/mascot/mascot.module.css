@@ -25,12 +25,15 @@
   .puller {
     width: var(--puller);
     top: 22svh;
+    /* Keep the swinging tail inside the gutter without clipping the rope. */
+    clip-path: inset(-100lvh 0 -100lvh calc(var(--puller) - var(--gutter)));
     right: 0;
   }
 }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce),
   (max-height: 299px) {
   .puller {
+    clip-path: none;
     position: absolute;
     top: 2px;
   }

@@ -1,6 +1,5 @@
 import { useEffect, type RefObject } from "react";
 import { measureSheet, stackProgress, pullStroke } from "../stack";
-import { measureClearance } from "./mobileClearance";
 import { Puller, RopeMotion } from "./machine";
 const { sin, cos, PI } = Math;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -22,7 +21,6 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
     const sheets = Array.from(
       document.querySelectorAll('[data-level]:not([data-level="0"])'),
     );
-    let clearance: ReturnType<typeof measureClearance> | undefined;
     let stops: ReturnType<typeof measureSheet>[] = [];
     const machine = new Puller();
     const motion = new RopeMotion();
@@ -36,7 +34,6 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       tablet = false;
     const progressAt = (y: number) => clamp(y / Math.max(1, range));
     let bounce = 0;
-    let scale = 1;
     let effort = 0,
       reverse = 0,
       release = 0,
@@ -58,7 +55,6 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       const units = bounds.width ? 144 / bounds.width : 0;
       pivot = bounds.top * units;
       maxTravel = Math.max(0, innerHeight * 0.94 - bounds.bottom) * units;
-      clearance = mobile.matches ? measureClearance(bounds) : undefined;
       stops = sheets.map(measureSheet);
       pages = stackProgress(scrollY, stops, mobile.matches);
       wake();
@@ -96,17 +92,10 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       const cheer = win ? sin(PI * clamp(age / 780)) * 19 : 0;
       const strength = tablet ? 0.48 : 1;
       // Pay out rope even while reading a tall page between hand pulls.
-      const movement = motion.step(progressAt(y), dt);
+      const compact = mobile.matches;
+      const movement = motion.step(progressAt(y), dt, compact);
       bounce = approach(bounce, movement.bounce, 28);
       const travel = maxTravel * motion.position + bounce;
-      // Shrink as soon as space runs out, but grow back gently between lines.
-      const room = clearance?.(y, travel) ?? 1;
-      scale = Math.min(room, approach(scale, room, 85));
-      if (room - scale < 0.001) scale = room;
-      const tuck =
-        scale < 1
-          ? ` translate(144 100) scale(${scale}) translate(-144 -100)`
-          : "";
       // Rotate the common rig about the point where the rope meets the viewport.
       sway = approach(
         sway,
@@ -117,10 +106,7 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
         115,
       );
       const angle = (-Math.atan2(sway, pivot + travel + 100) * 180) / PI;
-      pose(
-        "rig",
-        `rotate(${angle} 117 ${-pivot}) translate(0 ${travel})${tuck}`,
-      );
+      pose("rig", `rotate(${angle} 117 ${-pivot}) translate(0 ${travel})`);
       const lean =
         strength * (grip * (cos(phase) * 5 - 4 + reverse * 8) + rest * 3);
       const lift =
@@ -130,11 +116,14 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
         cheer +
         strength * grip * (4 + sin(phase * 2) * 4) +
         rest * 4;
-      const stretch =
-        1 +
-        strength *
-          (jump * 0.004 + grip * 0.037 * cos(phase * 2) - rest * 0.025);
-      const bx = release * 4 - grip * 3;
+      const stretch = compact
+        ? 1
+        : 1 +
+          strength *
+            (jump * 0.004 + grip * 0.037 * cos(phase * 2) - rest * 0.025);
+      // Bring the shoulders closer to the rope on phones so the full head
+      // fits beside the text without changing the rig scale or paw positions.
+      const bx = compact ? 33 : release * 4 - grip * 3;
       pose(
         "body",
         `translate(${bx} ${lift}) rotate(${lean} 65 115) translate(0 115) scale(1 ${stretch}) translate(0 -115)`,
@@ -172,7 +161,9 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
         // One paw stays on the cord while the other comes around it for the next stroke.
         const reach = Math.max(0, -cos(step));
         const px =
-          117 - reach * 23 + release * (i ? -103 : -8 + sin(age * 0.021) * 12);
+          117 -
+          reach * 23 +
+          release * (i ? (compact ? -72 : -103) : -8 + sin(age * 0.021) * 12);
         const py = 103 + sin(step) * 27 + release * (i ? -53 : -43);
         const ax = (i ? 54 : 82) + bx,
           ay = (i ? 120 : 112) + lift;
@@ -214,7 +205,7 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       );
       pose("sweat", `translate(0 ${drop * 20})`);
       attr("stars", "opacity", release);
-      pose("stars", `translate(0 ${-cheer})`);
+      pose("stars", `translate(${compact ? 24 : 0} ${-cheer})`);
       if (!movement.active && (idle || (win && age > 2200))) {
         timer = window.setTimeout(wake, 50);
       } else wake();

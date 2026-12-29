@@ -86,13 +86,13 @@ export class RopeMotion {
     this.quiet = Infinity;
   }
 
-  step(progress: number, dt: number) {
+  step(progress: number, dt: number, compact = false) {
     const change = progress - this.target;
     this.target = progress;
     this.quiet = change ? 0 : this.quiet + dt;
 
     // Exact critically damped spring, with time in milliseconds.
-    const rate = 0.038;
+    const rate = compact ? 0.026 : 0.038;
     const decay = Math.exp(-rate * dt);
     const offset = this.position - progress;
     const slope = this.velocity + rate * offset;

@@ -97,3 +97,18 @@ test("rope smooths jumps, rebounds once scrolling stops and settles", () => {
     }
   }
 });
+
+test("mobile rope follows more gently and settles after a quick reversal", () => {
+  for (const dt of [8, 16, 32]) {
+    const phone = new RopeMotion();
+    const desktop = new RopeMotion();
+    phone.step(1, dt, true);
+    desktop.step(1, dt);
+    assert.ok(phone.position > 0 && phone.position < desktop.position);
+    for (let t = 0; t < 1000; t += dt) {
+      phone.step(0, dt, true);
+      assert.ok(phone.position >= 0 && phone.position <= 1);
+    }
+    assert.ok(phone.position < 1e-8);
+  }
+});
