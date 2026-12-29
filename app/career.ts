@@ -13,9 +13,31 @@ export interface TechnologyCategory {
 }
 export const roles: WorkExperience[] = [
   {
+    company: "Zensar Technologies Ltd",
+    title: "Senior Software Engineer",
+    dates: "December 2026 - Present",
+    location: "Pune, India",
+    focus: "Recently joined Zensar, looking forward to working on new challenges, building better digital experiences, and growing as an engineer.",
+    tasks: [
+      "Understanding project architecture and application workflows",
+      "Exploring the existing codebase and development practices",
+      "Collaborating with the team on ongoing development activities",
+    ],
+    stack: [
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Redis",
+      "REST APIs",
+      "Microservices",
+    ],
+  },
+  {
     company: "OZiva (HUL)",
     title: "Senior Software Engineer",
-    dates: "April 2026 – Present",
+    dates: "April 2026 – December 2026",
     location: "Mumbai, India",
     focus: "I work on OZiva’s storefront, with a focus on page speed and how the site performs during sales.",
     tasks: [

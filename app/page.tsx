@@ -259,6 +259,9 @@ export default function Page() {
             <ContactForm />
             <footer>
               <a href={"mailto:" + p.contact.email}>{p.contact.email}</a>
+              <a href={"tel:" + p.contact.phone.replace(/\s/g, "")}>
+                {p.contact.phone}
+              </a>
               <a href={p.contact.linkedin}>LinkedIn ↗</a>
               {p.contact.github && <a href={p.contact.github}>GitHub ↗</a>}
               {p.resumeApproved &&
@@ -267,7 +270,6 @@ export default function Page() {
                     Download résumé
                   </a>
                 )}
-              <a href="#top">{p.top}</a>
             </footer>
           </section>
         </Sheet>

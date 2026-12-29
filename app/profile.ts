@@ -1,5 +1,6 @@
 export interface ContactInformation {
   email: string;
+  phone: string;
   linkedin: string;
   github?: string;
 }
@@ -16,7 +17,6 @@ export interface PersonalProfile {
   sample: string;
   all: string;
   count: string;
-  top: string;
   connect: string;
   explore: string;
   closing: string;
@@ -31,13 +31,14 @@ export interface Education {
 export const profile: PersonalProfile = {
   name: "Avinash Kokare",
   role: "Senior Software Engineer",
-  city: "Mumbai, India",
+  city: "Panvel, India",
   experience: "5+ years",
-  intro: "I’m a full-stack developer focused on frontend work.",
+  intro: "I’m a Full-Stack Enegineer.",
   description:
-    "At OZiva, I build the storefront with React and work on the APIs behind checkout and payments.",
+    "Creating simple solutions to real-world problems with AI 🚀 ",
   contact: {
     email: "avi1999kokare@gmail.com",
+    phone: "+91 98925 83723",
     linkedin: "https://www.linkedin.com/in/avi-kokare/",
   },
   resumeApproved: false,
@@ -45,7 +46,6 @@ export const profile: PersonalProfile = {
   sample: "Fictional comments for this demo",
   all: "All",
   count: "shown",
-  top: "Back to top ↑",
   connect: "Contact",
   explore: "Work experience",
   closing: "Get in touch",
@@ -56,7 +56,7 @@ export const chapters = [
     "about",
     "About me",
     "My background",
-    "Most of my time goes into building React components and making pages load faster. I also work with Node.js and PostgreSQL when a feature needs changes on the server. Before joining OZiva in 2022, I wrote Python tools for document processing at Cere Labs.",
+    "I spend most of my time building web applications, developing reusable React components, and making websites faster, smoother, and more user-friendly. I enjoy working across the stack, from creating interactive frontend experiences to building backend services using Node.js, working with databases like PostgreSQL and MongoDB, and writing Python applications. I'm also exploring Generative AI and Agentic AI, with a focus on building practical solutions that solve real-world problems.",
   ],
   ["journey", "My work", "", ""],
   ["expertise", "Skills", "Tools and technologies", ""],
