@@ -1,6 +1,6 @@
 export default function AnimatedRope() {
   return (
-    <g strokeLinecap="round" fill="none">
+    <g data-part="rope" strokeLinecap="round" fill="none">
       <path d="M117 -15900V192" stroke="#523728" strokeWidth="8" />
       <path d="M117 -15900V192" stroke="#cb8741" strokeWidth="5" />
       <path

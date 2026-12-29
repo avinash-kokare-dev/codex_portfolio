@@ -42,6 +42,7 @@ export default function MascotCharacter() {
         </linearGradient>
       </defs>
       <Arm front={false} />
+      <AnimatedRope />
       <g data-part="body">
         <g data-part="tail" fill="none">
           <path d="M55 138C20 163 5 130 19 120" strokeWidth="17" />
@@ -137,7 +138,6 @@ export default function MascotCharacter() {
         </g>
       </g>
       <Arm front />
-      <AnimatedRope />
       {[76, 126].map((y, i) => (
         <g key={y} data-part={"paw" + i} transform={`translate(117 ${y})`}>
           <rect x="-11" y="-10" width="21" height="20" rx="8" fill={cream} />

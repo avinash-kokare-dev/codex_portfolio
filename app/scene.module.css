@@ -1423,7 +1423,7 @@
 @media (max-width: 900px), (max-height: 540px) {
   .main {
     --gutter: 16px;
-    --puller: 20px;
+    --puller: 25px;
   }
   .sheet:not([data-level="0"]) .sheetContent {
     padding-inline: var(--gutter);
