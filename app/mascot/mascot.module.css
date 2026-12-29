@@ -1,0 +1,28 @@
+.puller {
+  position: fixed;
+  right: 0;
+  top: 28svh;
+  width: min(9vw, 146px, 18svh);
+  height: auto;
+  overflow: visible;
+  z-index: 15;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 1100px) {
+  .puller {
+    width: 8vw;
+  }
+}
+
+@media (max-width: 900px), (max-height: 540px) {
+  .puller {
+    width: var(--puller);
+    top: clamp(124px, 32svh, 360px);
+  }
+}
+@media print {
+  .puller {
+    display: none;
+  }
+}

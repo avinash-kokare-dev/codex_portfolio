@@ -1,0 +1,8 @@
+work/
+outputs/
+tests/
+*.tsbuildinfo
+.next/
+node_modules/
+.env*
+.vercel/cli/
