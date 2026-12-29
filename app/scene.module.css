@@ -1422,10 +1422,11 @@
 /* Keep the mascot lane independent of the full-bleed backgrounds and cords. */
 @media (max-width: 900px), (max-height: 540px) {
   .main {
-    --puller: min(13vw, 64px, 16svh);
+    --gutter: 16px;
+    --puller: var(--gutter);
   }
   .sheet:not([data-level="0"]) .sheetContent {
-    padding-inline: var(--puller);
+    padding-inline: var(--gutter);
   }
   .sheet[data-stacked] .returnLink {
     padding-right: calc(var(--puller) + 8px);
@@ -1434,7 +1435,7 @@
   }
   .stage header,
   .title {
-    padding-inline: calc(var(--puller) + 6px);
+    padding-inline: var(--gutter);
   }
 
   .stage nav {
@@ -1449,10 +1450,10 @@
   }
   .sheet .history,
   .sheet .chapter {
-    width: calc(100% - 12px);
+    width: 100%;
   }
   .sheet .contact {
-    padding-inline: 6px;
+    padding-inline: 0;
   }
 }
 @media (max-width: 760px), (max-width: 900px) and (orientation: portrait) {
