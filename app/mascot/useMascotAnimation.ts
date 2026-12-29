@@ -1,5 +1,6 @@
 import { useEffect, type RefObject } from "react";
 import { measureSheet, stackProgress, pullStroke } from "../stack";
+import { measureClearance } from "./mobileClearance";
 import { Puller, RopeMotion } from "./machine";
 const { sin, cos, PI } = Math;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -21,6 +22,7 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
     const sheets = Array.from(
       document.querySelectorAll('[data-level]:not([data-level="0"])'),
     );
+    let clearance: ReturnType<typeof measureClearance> | undefined;
     let stops: ReturnType<typeof measureSheet>[] = [];
     const machine = new Puller();
     const motion = new RopeMotion();
@@ -31,10 +33,10 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       range = 0,
       pivot = 0,
       maxTravel = 0,
-      tabStep = 0,
       tablet = false;
     const progressAt = (y: number) => clamp(y / Math.max(1, range));
     let bounce = 0;
+    let scale = 1;
     let effort = 0,
       reverse = 0,
       release = 0,
@@ -56,11 +58,7 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       const units = bounds.width ? 144 / bounds.width : 0;
       pivot = bounds.top * units;
       maxTravel = Math.max(0, innerHeight * 0.94 - bounds.bottom) * units;
-      const tab = sheets[0]?.querySelector("[data-return]");
-      tabStep =
-        mobile.matches && tab
-          ? parseFloat(getComputedStyle(tab).height) * units
-          : 0;
+      clearance = mobile.matches ? measureClearance(bounds) : undefined;
       stops = sheets.map(measureSheet);
       pages = stackProgress(scrollY, stops, mobile.matches);
       wake();
@@ -100,10 +98,15 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       // Pay out rope even while reading a tall page between hand pulls.
       const movement = motion.step(progressAt(y), dt);
       bounce = approach(bounce, movement.bounce, 28);
-      // Stay inside the visible stack, including during sudden upward jumps.
-      const travel = mobile.matches
-        ? Math.max(0, pages - 2) * tabStep + bounce
-        : maxTravel * motion.position + bounce;
+      const travel = maxTravel * motion.position + bounce;
+      // Shrink as soon as space runs out, but grow back gently between lines.
+      const room = clearance?.(y, travel) ?? 1;
+      scale = Math.min(room, approach(scale, room, 85));
+      if (room - scale < 0.001) scale = room;
+      const tuck =
+        scale < 1
+          ? ` translate(144 100) scale(${scale}) translate(-144 -100)`
+          : "";
       // Rotate the common rig about the point where the rope meets the viewport.
       sway = approach(
         sway,
@@ -114,7 +117,10 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
         115,
       );
       const angle = (-Math.atan2(sway, pivot + travel + 100) * 180) / PI;
-      pose("rig", `rotate(${angle} 117 ${-pivot}) translate(0 ${travel})`);
+      pose(
+        "rig",
+        `rotate(${angle} 117 ${-pivot}) translate(0 ${travel})${tuck}`,
+      );
       const lean =
         strength * (grip * (cos(phase) * 5 - 4 + reverse * 8) + rest * 3);
       const lift =

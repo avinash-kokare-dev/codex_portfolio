@@ -24,14 +24,15 @@
 @media (max-width: 900px) {
   .puller {
     width: var(--puller);
-    top: 2px;
-    right: 3px;
+    top: 22svh;
+    right: 0;
   }
 }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce),
   (max-height: 299px) {
   .puller {
     position: absolute;
+    top: 2px;
   }
 }
 @media print {

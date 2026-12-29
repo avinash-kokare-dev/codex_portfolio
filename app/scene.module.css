@@ -1337,14 +1337,7 @@
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (min-height: 300px) {
   .sheet,
   .anchor {
-    --tab-height: clamp(22px, 3.4svh, 28px);
-    --strip: var(--tab-height);
-    --edge: calc(var(--level) * var(--tab-height) + var(--puller));
-  }
-  /* Reserve room beside Home for the mascot while the first page scrolls. */
-  .sheet[data-level="0"] {
-    --edge: 0px;
-    --strip: calc(var(--tab-height) + var(--puller));
+    --strip: clamp(22px, 3.4svh, 28px);
   }
   .sheet {
     min-height: calc(100svh - var(--edge));
@@ -1488,13 +1481,31 @@
     justify-items: center;
   }
   .stage {
-    --photo: min(31vw, 196px);
+    --photo: min(29vw, 180px);
+    --row: calc(var(--photo) * 1.45 + 24px);
+    gap: clamp(30px, 4.5svh, 52px);
+  }
+  .title h1 {
+    margin-bottom: 14px;
+  }
+  .title > span {
+    margin-block: 6px 0;
+  }
+  .title p {
+    margin: 20px auto 8px;
+    line-height: 1.5;
+  }
+  .description {
+    line-height: 1.65;
+  }
+  .line {
+    margin-bottom: calc(var(--row) + var(--photo) * 1.3);
   }
   .line a {
-    --t: 0.24;
+    --t: 0.25;
   }
   .line a:nth-of-type(even) {
-    --t: 0.65;
+    --t: 0.75;
   }
   .line a:nth-of-type(n + 3) {
     top: calc(var(--row) + 4% + 300% * var(--t) * (1 - var(--t)));
