@@ -1425,7 +1425,7 @@
     --puller: min(13vw, 64px, 16svh);
   }
   .sheet:not([data-level="0"]) .sheetContent {
-    padding-right: var(--puller);
+    padding-inline: var(--puller);
   }
   .sheet[data-stacked] .returnLink {
     padding-right: calc(var(--puller) + 8px);
@@ -1434,11 +1434,9 @@
   }
   .stage header,
   .title {
-    padding-right: calc(var(--puller) + 6px);
+    padding-inline: calc(var(--puller) + 6px);
   }
-  .stage small {
-    margin-right: var(--puller);
-  }
+
   .stage nav {
     font-size: clamp(12px, 3.5vw, 16px);
   }
@@ -1451,13 +1449,34 @@
   }
   .sheet .history,
   .sheet .chapter {
-    width: 92%;
+    width: calc(100% - 12px);
   }
   .sheet .contact {
-    padding-inline: 4%;
+    padding-inline: 6px;
   }
 }
 @media (max-width: 760px), (max-width: 900px) and (orientation: portrait) {
+  .chapter,
+  .history,
+  .form {
+    text-align: center;
+  }
+  .areas,
+  .form div {
+    justify-content: center;
+  }
+  .entry > div:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .entry ul,
+  .chapter [aria-live] ul {
+    text-align: left;
+  }
+  .contact footer {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
   .stage {
     --photo: min(31vw, 196px);
   }
