@@ -1524,24 +1524,19 @@
   }
 }
 
-/* Keep the section edges on the 16px grid. Only inset text and controls
-   that would otherwise extend into the moving character's path. */
+/* Text uses the full 16px grid. Keep the disclosure arrows and field
+   controls clear of the rope without narrowing the reading column. */
 @media (max-width: 900px) {
-  .main {
-    --clearance: calc(var(--puller) - var(--gutter) + 2px);
+  .chapter p,
+  .history p,
+  .entry li {
+    text-wrap: balance;
   }
-  .chapter article,
-  .history h2,
-  .history .entry {
-    padding-inline-end: var(--clearance);
-  }
-  .title > :is(strong, span, p, .description),
-  .contact > :is(h2, p, footer),
-  .signature {
-    padding-inline: var(--clearance);
+  .main summary::after {
+    margin-right: 20px;
   }
   .form {
-    padding: var(--clearance);
+    padding: 20px;
     border-radius: 20px;
     background: rgb(255 255 255 / 42%);
   }

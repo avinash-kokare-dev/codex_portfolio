@@ -112,3 +112,16 @@ test("mobile rope follows more gently and settles after a quick reversal", () =>
     assert.ok(phone.position < 1e-8);
   }
 });
+
+import { clearTop } from "../app/mascot/clearPath.ts";
+test("full-size mascot avoids overlapping lines and stays inside the viewport", () => {
+  const blocks = [
+    [80, 160],
+    [150, 230],
+    [380, 470],
+  ];
+  assert.equal(clearTop(75, 420, blocks), 75);
+  assert.equal(clearTop(117, 420, blocks), 80);
+  assert.equal(clearTop(196, 420, blocks), 230);
+  assert.equal(clearTop(400, 420, blocks), 380);
+});

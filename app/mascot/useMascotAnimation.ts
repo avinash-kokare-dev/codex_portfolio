@@ -1,5 +1,6 @@
 import { useEffect, type RefObject } from "react";
 import { measureSheet, stackProgress, pullStroke } from "../stack";
+import { mobilePath } from "./mobilePath";
 import { Puller, RopeMotion } from "./machine";
 const { sin, cos, PI } = Math;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -21,6 +22,7 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
     const sheets = Array.from(
       document.querySelectorAll('[data-level]:not([data-level="0"])'),
     );
+    let path: ReturnType<typeof mobilePath> | undefined;
     let stops: ReturnType<typeof measureSheet>[] = [];
     const machine = new Puller();
     const motion = new RopeMotion();
@@ -55,6 +57,7 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       const units = bounds.width ? 144 / bounds.width : 0;
       pivot = bounds.top * units;
       maxTravel = Math.max(0, innerHeight * 0.94 - bounds.bottom) * units;
+      path = mobile.matches ? mobilePath(bounds) : undefined;
       stops = sheets.map(measureSheet);
       pages = stackProgress(scrollY, stops, mobile.matches);
       wake();
@@ -95,7 +98,8 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       // Pay out rope even while reading a tall page between hand pulls.
       const movement = motion.step(progressAt(y), dt, compact);
       bounce = approach(bounce, movement.bounce, 28);
-      const travel = maxTravel * motion.position + bounce;
+      const desired = maxTravel * motion.position + bounce;
+      const travel = path?.(y, desired) ?? desired;
       // Rotate the common rig about the point where the rope meets the viewport.
       sway = approach(
         sway,
