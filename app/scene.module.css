@@ -1423,7 +1423,7 @@
 @media (max-width: 900px), (max-height: 540px) {
   .main {
     --gutter: 16px;
-    --puller: 25px;
+    --puller: 34px;
   }
   .sheet:not([data-level="0"]) .sheetContent {
     padding-inline: var(--gutter);
@@ -1521,5 +1521,28 @@
 @media (max-width: 760px) {
   .stage nav {
     padding-inline: 22px;
+  }
+}
+
+/* Keep the section edges on the 16px grid. Only inset text and controls
+   that would otherwise extend into the moving character's path. */
+@media (max-width: 900px) {
+  .main {
+    --clearance: calc(var(--puller) - var(--gutter) + 2px);
+  }
+  .chapter article,
+  .history h2,
+  .history .entry {
+    padding-inline-end: var(--clearance);
+  }
+  .title > :is(strong, span, p, .description),
+  .contact > :is(h2, p, footer),
+  .signature {
+    padding-inline: var(--clearance);
+  }
+  .form {
+    padding: var(--clearance);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 42%);
   }
 }

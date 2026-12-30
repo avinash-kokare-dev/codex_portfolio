@@ -106,7 +106,7 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
         115,
       );
       const angle = (-Math.atan2(sway, pivot + travel + 100) * 180) / PI;
-      const ropeX = compact ? 130 : 117;
+      const ropeX = compact ? 121 : 117;
       pose("rope", `translate(${ropeX - 117} 0)`);
       pose("rig", `rotate(${angle} ${ropeX} ${-pivot}) translate(0 ${travel})`);
       const lean =
@@ -125,11 +125,10 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
             (jump * 0.004 + grip * 0.037 * cos(phase * 2) - rest * 0.025);
       // Bring the shoulders closer to the rope on phones so the full head
       // fits beside the text without changing the rig scale or paw positions.
-      const bx = compact ? 51 : release * 4 - grip * 3;
-      const bodyWidth = compact ? 0.84 : 1;
+      const bx = compact ? 18 : release * 4 - grip * 3;
       pose(
         "body",
-        `translate(${bx} ${lift}) rotate(${lean} 65 115) translate(0 115) scale(${bodyWidth} ${stretch}) translate(0 -115)`,
+        `translate(${bx} ${lift}) rotate(${lean} 65 115) translate(0 115) scale(1 ${stretch}) translate(0 -115)`,
       );
       head = approach(
         head,
@@ -166,9 +165,9 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
         const px =
           ropeX -
           reach * 23 +
-          release * (i ? (compact ? -57 : -103) : -8 + sin(age * 0.021) * 12);
+          release * (i ? (compact ? -92 : -103) : -8 + sin(age * 0.021) * 12);
         const py = 103 + sin(step) * 27 + release * (i ? -53 : -43);
-        const ax = (i ? 54 : 82) * bodyWidth + bx,
+        const ax = (i ? 54 : 82) + bx,
           ay = (i ? 120 : 112) + lift;
         const elbowX = (ax + px) / 2 + (i ? -3 : 9);
         const elbowY = (ay + py) / 2 + 14 + grip * 5;
@@ -208,7 +207,7 @@ export function useMascotAnimation(ref: RefObject<SVGSVGElement | null>) {
       );
       pose("sweat", `translate(0 ${drop * 20})`);
       attr("stars", "opacity", release);
-      pose("stars", `translate(${compact ? 39 : 0} ${-cheer})`);
+      pose("stars", `translate(${compact ? 16 : 0} ${-cheer})`);
       if (!movement.active && (idle || (win && age > 2200))) {
         timer = window.setTimeout(wake, 50);
       } else wake();

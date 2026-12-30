@@ -255,7 +255,9 @@ export default function Page() {
               <Lettering text={p.closing} />
             </h2>
             <p>{p.invitation}</p>
-            <strong>{p.name}</strong> · {p.role} · {p.city}
+            <div className={s.signature}>
+              <strong>{p.name}</strong> · {p.role} · {p.city}
+            </div>
             <ContactForm />
             <footer>
               <a href={"mailto:" + p.contact.email}>{p.contact.email}</a>
